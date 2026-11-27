@@ -2964,9 +2964,23 @@ requestAnimationFrame(tick);
     <input id="gateCode" type="password" autocomplete="off" autocapitalize="characters" enterkeyhint="go" style="font:inherit;padding:11px 12px;border:1px solid #d3d9dc;border-radius:8px">
     <button style="font:inherit;font-weight:600;padding:11px;border:0;border-radius:8px;background:#1d6a85;color:#fff">Öffnen</button>
     <p id="gateMsg" style="margin:0;color:#9a2a1a;min-height:1.2em"></p>
+    <p class="an-hint" style="margin:0;padding:10px 12px;border-radius:8px;background:#eef5f8;font-size:13.5px;line-height:1.45">Als App aufs iPad: in <b>Safari</b> auf das Teilen-Symbol tippen (Quadrat mit Pfeil) → <b>„Zum Home-Bildschirm“</b> → „Hinzufügen“. Danach öffnest du Anatomie-Navi über das Symbol im Vollbild.</p>
     <p style="margin:0;font-size:12px;color:#5a6670">3D-Modell: Z-Anatomy / BodyParts3D (© DBCLS), CC BY-SA 4.0; Becken und Körperform der Frau: Human Reference Atlas, CC BY 4.0; Gehörknöchelchen: OpenEar, CC BY 4.0. Diese Modelle dürfen unter denselben Bedingungen weitergegeben werden.</p>
   </form>
 </div>
+<div id="installHint" hidden style="position:fixed;z-index:9998;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 24px));display:flex;gap:10px;align-items:center;padding:10px 12px 10px 14px;background:#fbfcfc;border:1px solid #d3d9dc;border-radius:12px;box-shadow:0 6px 24px rgba(20,35,45,.18);font:14px 'IBM Plex Sans',system-ui,-apple-system,sans-serif;color:#1a2126">
+  <img src="icons/icon-192.png" alt="" width="36" height="36" style="border-radius:8px;flex:none">
+  <span style="flex:1;line-height:1.4">Als App installieren: Teilen-Symbol → <b>„Zum Home-Bildschirm“</b></span>
+  <button id="installHintX" aria-label="Hinweis schließen" style="flex:none;border:0;background:none;font-size:22px;line-height:1;padding:6px 8px;color:#5a6670;cursor:pointer">×</button>
+</div>
+<script>
+// already opened from the home-screen icon: no install hints
+var anStandalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+if (anStandalone) document.querySelectorAll('.an-hint').forEach(function (e) { e.remove(); });
+else { var ih = document.getElementById('installHint'), seen = false; try { seen = sessionStorage.getItem('an-hint') === '1'; } catch (e) {}
+  if (!seen) setTimeout(function () { ih.hidden = false; }, 1500);
+  document.getElementById('installHintX').onclick = function () { ih.hidden = true; try { sessionStorage.setItem('an-hint', '1'); } catch (e) {} }; }
+</script>
 <script>
 (function () {
   var H = ["1a29ef3d1aed0d626c50122bb834a8e8168b1b18cc7bc197fe42492cd3a650b6", "45a0218bc0cbcd4164722e2ff06adc37a1cb6bd352bc25a567d2ade397a8cc6c", "4e2469607a5c8b4988986bd8eaa0fda29ea1611f62c8fcb4723726120f2eb78c", "56355a6f1956ebf00f08e940ea66e1d599c97bb4644babc611af1947a97cfda7", "79321dfa542b2ff0965cd7013295085686090ad2a702a64cb480d40f102a9a2c", "887832887af57f13a3544242cb169d23b9280a0451abebe287e057a639c488bc", "aec2d37f43cdacd03045b6659795ad14371ddc6a07a09f1f363f35edaa8e8640", "c47568db4cf0c8585c0f62e2ff74d585e30e3f41b81ddb91be9b1488dca9eb27", "cd20a7322f3fe6825dd59ff6364c9c36a7d557250d03d83f2f5a8f7a116d3d71", "dacaa1d6fe334d17209e72a4edbf0752457e73b88f4a660c89f0c515b5bc0763"], K = 'an-unlock', g = document.getElementById('gate');
