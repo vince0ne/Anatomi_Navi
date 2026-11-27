@@ -1,5 +1,5 @@
 // Anatomie-Navi offline storage (built by tools/build_pwa.py). A new build gets a new cache name, the old one is removed.
-const CACHE = 'anatomie-navi-403633f7bc28';
+const CACHE = 'anatomie-navi-690424ac88b0';
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "vendor/three/build/three.module.js", "vendor/three/examples/jsm/controls/OrbitControls.js", "vendor/three/examples/jsm/libs/meshopt_decoder.module.js", "vendor/three/examples/jsm/loaders/GLTFLoader.js", "vendor/three/examples/jsm/utils/BufferGeometryUtils.js"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 // the model files are stored right after the first start (the first page load fetched them before this worker took over)
